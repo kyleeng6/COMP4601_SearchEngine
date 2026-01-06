@@ -1,0 +1,35 @@
+html
+    head
+    link(rel='stylesheet' href='/styles.css')
+    title comp4601-A1
+
+body
+    include ../partials/header
+    
+    div#page-title
+        h1 #{page.title}
+        |
+        a(href=page.uri) #{page.uri}
+
+    div#page-data
+        h2 Incoming Links:
+        each ilink in page.incoming
+            a(href=ilink) #{ilink}
+            br
+        h2 Outgoing Links:
+        each olink in page.outgoing
+            a(href=olink) #{olink}
+            br
+
+        //- Word Frequency Information
+        h2 Word Frequency:
+        each frequency, word in page.wordFrequency
+            p #{word} occurred #{frequency} times.
+
+    br
+    br
+    br
+    br
+    include ../partials/footer
+
+    //- script(src='/results.js')

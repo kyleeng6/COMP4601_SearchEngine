@@ -1,0 +1,41 @@
+html
+    head
+    link(rel='stylesheet' href='/styles.css')
+    title comp4601-A1
+
+body(onload='init()')
+    //- include ../partials/header
+
+    div#welcome
+        h1 Assignment #1 [COMP 4601]
+        h2 Kyle Eng 101192595 
+        br
+        br
+    
+    div#search-engine
+        form
+            select(, id='website')
+                option(value="fruits", selected) Fruits
+                option(value="personal") Personal
+            | &nbsp;
+            input(type='text', id='search-bar', placeholder='Search...')
+            | &nbsp;
+            input(type='button' value='Search' onclick='searchQuery()')
+            | &nbsp;
+
+    div#search-engine
+        label(for='boost') Boost
+        | &nbsp;
+        input(type='checkbox', id='boost')
+        | &nbsp;&nbsp;&nbsp;&nbsp;
+        label(for='boost') Limit
+        | &nbsp;
+        input(type='number', id='limit', value=10, min = 1, max=50, step=1)
+    
+    br
+    br
+    br
+    br
+    include ../partials/footer
+
+    script(src='/home.js')
